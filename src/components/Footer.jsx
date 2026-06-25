@@ -9,7 +9,7 @@ const Footer = () => {
 
         <div className="text-center">
           <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Yaser Arafath
+            Yasar Arafath
           </h2>
 
           <p className="text-gray-400 mt-4">
@@ -82,7 +82,7 @@ const Footer = () => {
         {/* Bottom Text */}
 
         <div className="text-center text-gray-500 text-sm">
-          © {new Date().getFullYear()} Yaser Arafath. All Rights Reserved.
+          © {new Date().getFullYear()} Yasar Arafath. All Rights Reserved.
         </div>
 
       </div>
