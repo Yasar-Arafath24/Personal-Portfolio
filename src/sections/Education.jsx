@@ -16,7 +16,7 @@ const educationData = [
   {
     institution: "Cauvery Public School",
     location: "Karaikal, India",
-    degree: "SSLC",
+    degree: "CBSE",
     detail: "",
     year: "2022 - 2023",
   },
