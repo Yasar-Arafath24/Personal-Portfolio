@@ -1,90 +1,51 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="mt-20 border-t border-white/10 bg-slate-950">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-
-        {/* Name */}
-
+    <footer className="mt-12 border-t border-slate-200 bg-white/70">
+      <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="text-center">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Yasar Arafath
-          </h2>
-
-          <p className="text-gray-400 mt-4">
-            Full Stack Developer • AI Enthusiast • Cloud Learner
+          <h2 className="gradient-text text-3xl font-bold">Yasar Arafath</h2>
+          <p className="mt-3 text-slate-500">
+            Full Stack Developer <span className="px-1 text-cyan-700">·</span>{" "}
+            AI Enthusiast <span className="px-1 text-cyan-700">·</span> Cloud
+            Learner
           </p>
         </div>
 
-        {/* Social Links */}
-
-        <div className="flex justify-center gap-6 mt-8">
-
+        <div className="mt-7 flex justify-center gap-3">
           <a
             href="https://github.com/Yasar-Arafath24"
             target="_blank"
             rel="noopener noreferrer"
-            className="
-              w-12 h-12
-              rounded-full
-              bg-white/5
-              border border-white/10
-              flex items-center justify-center
-              hover:bg-cyan-500
-              hover:scale-110
-              transition-all duration-300
-            "
+            className="icon-button"
+            aria-label="GitHub profile"
           >
-            <FaGithub size={22} />
+            <FaGithub size={19} />
           </a>
-
           <a
             href="https://www.linkedin.com/in/yasar-arafath-365490333/"
             target="_blank"
             rel="noopener noreferrer"
-            className="
-              w-12 h-12
-              rounded-full
-              bg-white/5
-              border border-white/10
-              flex items-center justify-center
-              hover:bg-blue-600
-              hover:scale-110
-              transition-all duration-300
-            "
+            className="icon-button"
+            aria-label="LinkedIn profile"
           >
-            <FaLinkedin size={22} />
+            <FaLinkedin size={19} />
           </a>
-
           <a
             href="mailto:yaseregspec@gmail.com"
-            className="
-              w-12 h-12
-              rounded-full
-              bg-white/5
-              border border-white/10
-              flex items-center justify-center
-              hover:bg-red-500
-              hover:scale-110
-              transition-all duration-300
-            "
+            className="icon-button"
+            aria-label="Email Yasar"
           >
-            <FaEnvelope size={22} />
+            <FaEnvelope size={18} />
           </a>
-
         </div>
 
-        {/* Divider */}
+        <div className="my-8 h-px w-full bg-slate-200" />
 
-        <div className="w-full h-px bg-white/10 my-8" />
-
-        {/* Bottom Text */}
-
-        <div className="text-center text-gray-500 text-sm">
-          © {new Date().getFullYear()} Yasar Arafath. All Rights Reserved.
-        </div>
-
+        <p className="text-center text-sm text-slate-500">
+          © {new Date().getFullYear()} Yasar Arafath. All rights reserved.
+        </p>
       </div>
     </footer>
   );

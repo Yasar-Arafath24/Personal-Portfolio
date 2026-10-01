@@ -1,113 +1,92 @@
 const skills = [
   {
-    category: "Programming Languages",
-    technologies: ["C", "Python", "JavaScript", "SQL"],
+    category: "Languages",
+    technologies: ["Python", "JavaScript", "TypeScript"],
   },
   {
-    category: "Frontend",
+    category: "Frameworks & Libraries",
     technologies: [
-      "React JS",
+      "React.js",
+      "Vue.js",
       "Vite",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
-  },
-  {
-    category: "Backend",
-    technologies: [
       "Node.js",
-      "Express.js",
       "Django",
       "Flask",
       "FastAPI",
-      "REST API",
-      "JWT Authentication",
+      "MERN Stack",
     ],
   },
   {
-    category: "Database",
+    category: "Databases",
+    technologies: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "Firebase"],
+  },
+  {
+    category: "Data Science & Machine Learning",
     technologies: [
-      "PostgreSQL",
-      "MongoDB",
-      "SQLAlchemy ORM",
+      "Prophet",
+      "Scikit-learn",
+      "SQLAlchemy",
+      "APScheduler",
+      "Streamlit",
+      "ReportLab",
     ],
   },
   {
-    category: "Cloud & Tools",
+    category: "Cloud & DevOps",
     technologies: [
-      "AWS",
-      "Google Cloud",
-      "Git",
-      "GitHub",
-      "CI/CD",
-      "Firebase Hosting",
-      "Postman",
-      "VS Code",
-      "Docker (Basics)",
+      "Render",
+      "Vercel",
+      "AWS Fundamentals",
+      "Docker",
+      "CI/CD Pipelines",
+    ],
+  },
+  {
+    category: "API & Version Control",
+    technologies: ["Postman", "Swagger UI", "Git", "GitHub"],
+  },
+  {
+    category: "Soft Skills",
+    technologies: [
+      "Communication",
+      "Teamwork",
+      "Problem Solving",
+      "Adaptability",
+      "Time Management",
     ],
   },
 ];
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-32 px-6">
-      <div className="max-w-7xl mx-auto">
-
-        <div className="text-center mb-20">
-          <p className="text-cyan-400 font-medium">
-            Technical Skills
-          </p>
-
-          <h2 className="text-4xl md:text-5xl font-bold mt-3">
+    <section id="skills" className="px-6 py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 text-center">
+          <p className="eyebrow">Technical Skills</p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
             Technologies I Work With
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-
-          {skills.map((skill, index) => (
-            <div
-              key={index}
-              className="
-                bg-white/5
-                backdrop-blur-lg
-                border
-                border-white/10
-                rounded-3xl
-                p-8
-                hover:border-cyan-500/50
-                hover:-translate-y-2
-                transition-all
-                duration-300
-              "
-            >
-              <h3 className="text-2xl font-semibold mb-6 text-cyan-400">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {skills.map((skill) => (
+            <div key={skill.category} className="surface-card p-7">
+              <h3 className="mb-6 text-xl font-semibold text-slate-900">
                 {skill.category}
               </h3>
 
-              <div className="flex flex-wrap gap-3">
-
-                {skill.technologies.map((tech, i) => (
+              <div className="flex flex-wrap gap-2.5">
+                {skill.technologies.map((technology) => (
                   <span
-                    key={i}
-                    className="
-                      px-4
-                      py-2
-                      rounded-full
-                      bg-cyan-500/10
-                      border
-                      border-cyan-500/20
-                      text-sm
-                    "
+                    key={technology}
+                    className="skill-chip px-3.5 py-2 text-sm"
                   >
-                    {tech}
+                    {technology}
                   </span>
                 ))}
-
               </div>
             </div>
           ))}
-
         </div>
       </div>
     </section>
