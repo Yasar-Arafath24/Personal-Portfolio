@@ -62,7 +62,7 @@ const Hero = () => {
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-5 pb-12 pt-24 sm:px-8 sm:pt-28"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-4 pb-12 pt-24 sm:px-8 sm:pt-28"
     >
       {/* Left Vertical Social Rail (matching reference UI) */}
       <motion.aside
@@ -104,12 +104,12 @@ const Hero = () => {
         {/* Ambient Studio Aura Behind Cutout Portrait */}
         <motion.div
           aria-hidden="true"
-          animate={{ scale: [1, 1.07, 1], opacity: [0.38, 0.54, 0.38] }}
+          animate={{ scale: [1, 1.06, 1], opacity: [0.34, 0.48, 0.34] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-[16%] h-[26rem] w-[26rem] rounded-full blur-[120px] sm:h-[34rem] sm:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
+          className="pointer-events-none absolute top-[14%] h-[22rem] w-[22rem] rounded-full will-change-transform sm:h-[34rem] sm:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
           style={{
             background:
-              "radial-gradient(circle, rgba(200,182,255,0.65) 0%, rgba(247,168,196,0.38) 45%, rgba(136,220,251,0.16) 75%, transparent 100%)",
+              "radial-gradient(circle, rgba(200,182,255,0.45) 0%, rgba(247,168,196,0.26) 40%, rgba(136,220,251,0.12) 65%, transparent 78%)",
           }}
         />
 
@@ -120,7 +120,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display outline-watermark-strong pointer-events-none absolute top-[4%] z-0 select-none text-center text-[clamp(3.2rem,12.5vw,9.4rem)] uppercase leading-[0.88] tracking-[0.03em] sm:top-[2%]"
+          className="font-display outline-watermark-strong pointer-events-none absolute top-[4%] z-0 select-none text-center text-[clamp(2.55rem,11.8vw,9.4rem)] uppercase leading-[0.88] tracking-[0.03em] sm:top-[2%]"
         >
           <span className="block sm:whitespace-nowrap">SOFTWARE DEV</span>
         </motion.div>
@@ -130,7 +130,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.12 }}
-          className="font-heading relative z-20 mb-2 mt-6 text-xs font-medium uppercase tracking-[0.42em] sm:mt-8 sm:text-sm md:text-[15px]"
+          className="font-heading relative z-20 mb-2 mt-6 text-[11px] font-medium uppercase tracking-[0.34em] sm:mt-8 sm:text-sm sm:tracking-[0.42em] md:text-[15px]"
         >
           <span className="aurora-text">Hi, my name is</span>
         </motion.p>
@@ -143,7 +143,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 26, letterSpacing: "0.08em" }}
             animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }}
             transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display relative z-10 flex w-full select-none flex-wrap items-center justify-center gap-x-[clamp(1.2rem,16vw,17rem)] text-center text-[clamp(4.2rem,13.5vw,10.5rem)] uppercase leading-[0.88] text-[#f5f2f8] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+            className="font-display relative z-10 flex w-full select-none flex-wrap items-center justify-center gap-x-[clamp(1rem,16vw,17rem)] gap-y-0.5 text-center text-[clamp(3.15rem,12.8vw,10.5rem)] uppercase leading-[0.88] text-[#f5f2f8] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
           >
             <span className="transition-transform duration-500 hover:scale-[1.03]">
               YASAR
@@ -159,9 +159,9 @@ const Hero = () => {
             initial={{ opacity: 0, y: 45, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.95, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 -mt-[clamp(6.5rem,13vw,13.5rem)] flex w-full justify-center"
+            className="relative z-20 -mt-[clamp(3.2rem,11vw,13.5rem)] flex w-full justify-center"
           >
-            <div className="relative h-[clamp(30rem,84vh,78rem)] max-h-[1264px] w-auto max-w-[min(94vw,842px)] aspect-[842/1264]">
+            <div className="relative aspect-[842/1264] h-[clamp(22rem,62vh,46rem)] max-h-[1264px] w-auto max-w-[min(92vw,842px)] sm:h-[clamp(30rem,80vh,78rem)]">
               {/* Subtle glowing orbit ring behind portrait shoulders */}
               <motion.span
                 aria-hidden="true"
@@ -238,12 +238,12 @@ const Hero = () => {
           transition={{ duration: 0.65, delay: 0.55 }}
           className="relative z-30 -mt-6 flex flex-col items-center gap-5 text-center"
         >
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d0b14]/75 px-4 py-1.5 text-xs font-medium tracking-wider text-[#cfc6dd] backdrop-blur-md sm:text-[13px]">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+          <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-white/10 bg-[#0d0b14]/75 px-4 py-2 text-xs font-medium tracking-wider text-[#cfc6dd] backdrop-blur-md sm:rounded-full sm:py-1.5 sm:text-[13px]">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
             <span>Software Developer</span>
-            <span className="text-white/25">·</span>
+            <span className="hidden text-white/25 sm:inline">·</span>
             <span className="text-[#d7f1ff]">AI &amp; SaaS</span>
-            <span className="text-white/25">·</span>
+            <span className="hidden text-white/25 sm:inline">·</span>
             <span className="text-[#ffd2e2]">LLM &amp; LangGraph</span>
           </p>
 

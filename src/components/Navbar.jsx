@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { MagneticButton } from "./Effects";
 import resume from "../resume/Yasar_Arafath_Resume_2.docx?url";
 
@@ -21,7 +21,7 @@ const Navbar = () => {
   const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -52,17 +52,21 @@ const Navbar = () => {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-white/[0.08] bg-[#07060a]/80 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
-          : "bg-transparent"
-      }`}
+      className="pointer-events-none fixed left-0 right-0 top-0 z-50 flex w-full justify-center px-3 pt-3 sm:px-6 sm:pt-4"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex h-20 items-center justify-between gap-4">
-          {/* Desktop Navigation */}
+      {/* Perfectly Centered Responsive Frosted Pill Header */}
+      <div
+        className={`pointer-events-auto w-full transition-all duration-300 md:w-auto ${
+          scrolled || menuOpen
+            ? "rounded-2xl border border-white/[0.12] bg-[#0a0812]/85 shadow-[0_12px_40px_rgba(0,0,0,0.55),0_0_24px_rgba(200,182,255,0.08)] backdrop-blur-xl md:rounded-full"
+            : "rounded-2xl border border-white/[0.07] bg-[#07060a]/45 backdrop-blur-md md:rounded-full"
+        }`}
+      >
+        {/* Top Row */}
+        <div className="flex h-14 items-center justify-center gap-1 px-3 sm:h-[3.75rem] sm:px-4">
+          {/* Desktop & Tablet Centered Navigation (visible >= 768px) */}
           <nav
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center justify-center gap-0.5 md:flex lg:gap-1"
             aria-label="Primary navigation"
           >
             {navLinks.map((link) => {
@@ -71,10 +75,10 @@ const Navbar = () => {
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`relative rounded-lg px-3 py-1.5 text-[13px] font-medium tracking-wide transition-colors ${
+                  className={`relative whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium tracking-wide transition-colors lg:px-3 lg:text-[13px] xl:px-3.5 ${
                     isActive
                       ? "text-[#ffd8e6]"
-                      : "text-[#b6adc4] hover:text-white"
+                      : "text-[#beb5cc] hover:text-white"
                   }`}
                 >
                   {isActive && (
@@ -85,111 +89,118 @@ const Navbar = () => {
                         stiffness: 380,
                         damping: 30,
                       }}
-                      className="absolute inset-0 -z-10 rounded-lg border border-[#f7a8c4]/25 bg-gradient-to-r from-[#88dcfb]/10 via-[#c8b6ff]/12 to-[#f7a8c4]/14 shadow-[0_0_18px_rgba(247,168,196,0.16)]"
+                      className="absolute inset-0 -z-10 rounded-full border border-[#f7a8c4]/25 bg-gradient-to-r from-[#88dcfb]/12 via-[#c8b6ff]/14 to-[#f7a8c4]/16 shadow-[0_0_16px_rgba(247,168,196,0.16)]"
                     />
                   )}
                   {link.name}
                 </a>
               );
             })}
-          </nav>
 
-          {/* Right CTA group */}
-          <div className="hidden items-center gap-3 lg:flex">
+            {/* Subtle Divider */}
+            <span
+              aria-hidden="true"
+              className="mx-1.5 h-5 w-px bg-white/[0.12] lg:mx-2"
+            />
+
+            {/* Compact Centered Actions */}
             <a
               href={resume}
               download="Yasar_Arafath_Resume.docx"
-              className="rounded-lg border border-white/12 px-3.5 py-2 text-[13px] font-medium text-[#d4cde0] transition hover:border-[#c8b6ff]/45 hover:bg-white/[0.04] hover:text-white"
+              className="whitespace-nowrap rounded-full border border-white/12 px-3 py-1.5 text-xs font-medium text-[#dad3e5] transition hover:border-[#c8b6ff]/50 hover:bg-white/[0.05] hover:text-white lg:px-3.5 lg:text-[13px]"
             >
               CV
             </a>
             <MagneticButton
               href="#contact"
-              className="btn-aurora px-5 py-2 text-[13px]"
+              className="btn-aurora ml-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs lg:px-4 lg:text-[13px]"
             >
               Hire Me
             </MagneticButton>
-          </div>
+          </nav>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            className="icon-tile ml-auto h-10 w-10 lg:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {menuOpen ? (
-                <motion.span
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  <X size={20} />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="open"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  <Menu size={20} />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </button>
+          {/* Mobile-Only Centered Compact Controls (< 768px) */}
+          <div className="flex w-full items-center justify-center gap-2.5 md:hidden">
+            <a
+              href={resume}
+              download="Yasar_Arafath_Resume.docx"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-[#e6dff2] transition hover:border-[#c8b6ff]/50 hover:text-white"
+            >
+              <Download size={13} className="text-[#88dcfb]" />
+              <span>CV</span>
+            </a>
+
+            <a
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+              className="btn-aurora rounded-full px-4 py-2 text-xs"
+            >
+              Hire Me
+            </a>
+
+            <button
+              type="button"
+              className="icon-tile h-9 w-9 shrink-0 cursor-pointer rounded-full md:hidden"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {menuOpen ? (
+                  <motion.span
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <X size={18} />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="open"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    <Menu size={18} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile-Only Centered Dropdown Drawer (< 768px) */}
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
-              initial={{ opacity: 0, height: 0, y: -8 }}
-              animate={{ opacity: 1, height: "auto", y: 0 }}
-              exit={{ opacity: 0, height: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-white/[0.08] bg-[#0b0912]/95 pb-5 pt-3 backdrop-blur-2xl lg:hidden"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-white/[0.08] px-3 pb-4 pt-2 md:hidden"
               aria-label="Mobile navigation"
             >
-              <div className="flex flex-col gap-1 px-1">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {navLinks.map((link, idx) => (
                   <motion.a
                     key={link.id}
                     href={link.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.03 }}
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.025 }}
                     onClick={() => setMenuOpen(false)}
-                    className={`rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
+                    className={`rounded-xl px-3 py-2.5 text-center text-[13px] font-medium transition ${
                       activeId === link.id
-                        ? "bg-gradient-to-r from-[#88dcfb]/15 via-[#c8b6ff]/15 to-[#f7a8c4]/15 text-white"
-                        : "text-[#c6bdd4] hover:bg-white/[0.04] hover:text-white"
+                        ? "border border-[#f7a8c4]/25 bg-gradient-to-r from-[#88dcfb]/14 via-[#c8b6ff]/14 to-[#f7a8c4]/16 text-white"
+                        : "border border-transparent text-[#c9c0d8] hover:bg-white/[0.05] hover:text-white"
                     }`}
                   >
                     {link.name}
                   </motion.a>
                 ))}
-                <div className="mt-3 flex gap-3 px-1">
-                  <a
-                    href={resume}
-                    download="Yasar_Arafath_Resume.docx"
-                    className="btn-outline-glass flex-1 py-2.5 text-sm"
-                  >
-                    Download CV
-                  </a>
-                  <a
-                    href="#contact"
-                    onClick={() => setMenuOpen(false)}
-                    className="btn-aurora flex-1 py-2.5 text-sm"
-                  >
-                    Hire Me
-                  </a>
-                </div>
               </div>
             </motion.nav>
           )}

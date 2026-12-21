@@ -70,16 +70,16 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative z-10 px-5 pb-16 pt-24 sm:px-8 sm:pt-32"
+      className="relative z-10 px-4 pb-16 pt-20 sm:px-8 sm:pt-32"
     >
       <div className="relative mx-auto max-w-2xl">
-        {/* Soft ambient radial bloom behind form */}
+        {/* Soft ambient radial bloom behind form (no heavy filter blur repaint) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-18 blur-[125px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-full max-w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-22"
           style={{
             background:
-              "radial-gradient(circle, rgba(247,168,196,0.65) 0%, rgba(200,182,255,0.38) 45%, rgba(136,220,251,0.18) 80%, transparent 100%)",
+              "radial-gradient(circle, rgba(247,168,196,0.45) 0%, rgba(200,182,255,0.28) 40%, rgba(136,220,251,0.12) 68%, transparent 78%)",
           }}
         />
 
@@ -97,10 +97,10 @@ const Contact = () => {
             href="https://mail.google.com/mail/?view=cm&fs=1&to=yaseregspec@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="skill-pill px-3.5 py-2"
+            className="skill-pill max-w-full px-3.5 py-2"
           >
-            <Mail size={13} className="text-[#88dcfb]" />
-            <span>yaseregspec@gmail.com</span>
+            <Mail size={13} className="shrink-0 text-[#88dcfb]" />
+            <span className="break-all">yaseregspec@gmail.com</span>
           </a>
           <a href="tel:+916385748590" className="skill-pill px-3.5 py-2">
             <Phone size={13} className="text-[#c8b6ff]" />

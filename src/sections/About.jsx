@@ -31,15 +31,15 @@ const stats = [
 
 const About = () => {
   return (
-    <section id="about" className="relative z-10 px-5 py-24 sm:px-8 sm:py-32">
+    <section id="about" className="relative z-10 px-4 py-20 sm:px-8 sm:py-32">
       <div className="relative mx-auto max-w-5xl">
-        {/* Soft ambient radial aura behind centered bio (reference match) */}
+        {/* Soft ambient radial aura behind centered bio (GPU-friendly gradient) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[22rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[22rem] w-full max-w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-22"
           style={{
             background:
-              "radial-gradient(circle, rgba(200,182,255,0.75) 0%, rgba(247,168,196,0.45) 45%, rgba(136,220,251,0.2) 75%, transparent 100%)",
+              "radial-gradient(circle, rgba(200,182,255,0.48) 0%, rgba(247,168,196,0.28) 40%, rgba(136,220,251,0.12) 68%, transparent 78%)",
           }}
         />
 

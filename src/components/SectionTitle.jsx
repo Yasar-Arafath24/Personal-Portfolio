@@ -20,7 +20,7 @@ const SectionTitle = ({ watermark, title, subtitle, align = "center" }) => {
   return (
     <div
       ref={ref}
-      className={`relative mb-14 flex flex-col ${
+      className={`relative mb-10 flex w-full flex-col overflow-hidden px-1 pt-4 sm:mb-14 sm:pt-6 ${
         align === "center" ? "items-center text-center" : "items-start text-left"
       }`}
     >
@@ -28,7 +28,7 @@ const SectionTitle = ({ watermark, title, subtitle, align = "center" }) => {
       <motion.span
         aria-hidden="true"
         style={{ x: driftX }}
-        className="font-display outline-watermark pointer-events-none absolute -top-9 select-none text-[clamp(3.6rem,11vw,7.5rem)] uppercase leading-none tracking-[0.06em] sm:-top-12"
+        className="font-display outline-watermark pointer-events-none absolute top-0 select-none text-[clamp(2.35rem,10.5vw,7.2rem)] uppercase leading-none tracking-[0.06em] will-change-transform"
       >
         {watermark}
       </motion.span>
@@ -37,9 +37,9 @@ const SectionTitle = ({ watermark, title, subtitle, align = "center" }) => {
       <motion.h2
         initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
         whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, amount: 0.45 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="font-heading section-heading-glow relative z-10 text-2xl font-semibold uppercase tracking-[0.28em] text-[#f5eff9] sm:text-3xl md:text-[2.15rem]"
+        className="font-heading section-heading-glow relative z-10 text-xl font-semibold uppercase tracking-[0.18em] text-[#f5eff9] sm:text-3xl sm:tracking-[0.26em] md:text-[2.15rem]"
       >
         <span className="bg-gradient-to-r from-[#d7f1ff] via-[#f7f2ff] to-[#ffd2e2] bg-clip-text text-transparent">
           {title}

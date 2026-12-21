@@ -162,6 +162,7 @@ a {
   );
 }
 
+@layer components {
 /* Glass card with dynamic radial spotlight */
 .spotlight-card {
   position: relative;
@@ -383,6 +384,7 @@ a {
   box-shadow:
     0 0 0 3px rgba(200, 182, 255, 0.13),
     0 0 22px rgba(247, 168, 196, 0.12);
+}
 }
 
 /* Floating glowing ring animation */

@@ -34,7 +34,7 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="relative z-10 px-5 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 px-4 py-20 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-5xl">
         <SectionTitle watermark="EDUCATION" title="ACADEMIC JOURNEY" />
@@ -46,11 +46,11 @@ const Education = () => {
             className="absolute bottom-2 left-4 top-2 w-[2px] rounded-full bg-gradient-to-b from-[#88dcfb] via-[#c8b6ff]/70 to-[#f7a8c4]/25 sm:left-5"
           />
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5 sm:gap-6">
             {educationData.map((item, idx) => (
               <motion.div
                 key={item.institution}
-                initial={{ opacity: 0, x: -18 }}
+                initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{
@@ -60,10 +60,10 @@ const Education = () => {
                 }}
                 className="relative"
               >
-                {/* Glowing Concentric Node on Timeline */}
+                {/* Glowing Concentric Node centered exactly on vertical spine */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[2.55rem] top-7 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-[#07060a] sm:-left-[3.35rem] sm:h-10 sm:w-10 ${
+                  className={`absolute -left-[47px] top-6 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-[#07060a] sm:-left-[63px] sm:top-7 sm:h-10 sm:w-10 ${
                     item.current
                       ? "border-[#88dcfb] text-[#88dcfb] shadow-[0_0_22px_rgba(136,220,251,0.55)]"
                       : "border-[#c8b6ff]/60 text-[#c8b6ff] shadow-[0_0_16px_rgba(200,182,255,0.3)]"
@@ -72,7 +72,7 @@ const Education = () => {
                   <GraduationCap size={16} />
                 </span>
 
-                <SpotlightCard className="p-6 sm:p-8">
+                <SpotlightCard className="p-5 sm:p-8">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div>
                       <h3 className="font-heading text-lg font-semibold text-white sm:text-xl">

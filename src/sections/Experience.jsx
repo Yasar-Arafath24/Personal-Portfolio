@@ -120,7 +120,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="relative z-10 px-5 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 px-4 py-20 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-5xl">
         <SectionTitle
@@ -156,7 +156,7 @@ const Experience = () => {
                   type="button"
                   onClick={() => toggleItem(item.id)}
                   aria-expanded={isOpen}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition-all duration-300 sm:px-8 sm:py-6 ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-all duration-300 sm:gap-4 sm:px-8 sm:py-6 ${
                     isOpen ? "aurora-bg text-[#0c0a14]" : "text-white"
                   }`}
                 >
@@ -231,7 +231,7 @@ const Experience = () => {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden border-t border-white/10 bg-[#0d0b14]/92 backdrop-blur-2xl"
                     >
-                      <div className="px-6 py-7 sm:px-8 sm:py-8">
+                      <div className="px-4 py-5 sm:px-8 sm:py-8">
                         {/* Overview */}
                         <p className="text-sm leading-7 text-[#cec5dc] sm:text-[15px]">
                           {item.overview}

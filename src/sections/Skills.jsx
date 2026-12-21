@@ -100,7 +100,7 @@ const skills = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="relative z-10 px-5 py-24 sm:px-8 sm:py-32">
+    <section id="skills" className="relative z-10 px-4 py-20 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           watermark="SKILLS"

@@ -78,7 +78,7 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="relative z-10 px-5 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 px-4 py-20 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <SectionTitle
