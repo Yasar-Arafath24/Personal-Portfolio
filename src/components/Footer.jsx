@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowUp, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import BrandMark from "./BrandMark";
+
+const GMAIL_COMPOSE_URL =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=yaseregspec@gmail.com";
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -38,9 +40,11 @@ const Footer = () => {
           <motion.a
             whileHover={{ y: -3, scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
-            href="mailto:yaseregspec@gmail.com"
+            href={GMAIL_COMPOSE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="icon-tile h-10 w-10"
-            aria-label="Email Yasar"
+            aria-label="Email Yasar via Gmail"
           >
             <Mail size={16} />
           </motion.a>
@@ -52,7 +56,9 @@ const Footer = () => {
           </a>
           <span className="text-white/20">|</span>
           <a
-            href="mailto:yaseregspec@gmail.com"
+            href={GMAIL_COMPOSE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="transition hover:text-white"
           >
             yaseregspec@gmail.com
@@ -63,19 +69,11 @@ const Footer = () => {
       {/* Signature Full-Width Iridescent Gradient Bottom Bar (Reference UI match) */}
       <div className="aurora-bg w-full text-[#0b0912]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-3.5 text-xs font-medium sm:flex-row sm:px-8">
-          <p className="order-2 opacity-85 sm:order-1">
+          <p className="opacity-85">
             © {new Date().getFullYear()} Yasar Arafath. All rights reserved.
           </p>
 
-          <a
-            href="#home"
-            aria-label="Back to top"
-            className="order-1 transition-transform duration-300 hover:scale-105 sm:order-2"
-          >
-            <BrandMark inverted className="h-5 w-auto" />
-          </a>
-
-          <div className="order-3 flex items-center gap-5 opacity-85">
+          <div className="flex items-center gap-5 opacity-85">
             <a href="#projects" className="transition hover:opacity-100">
               Portfolio
             </a>

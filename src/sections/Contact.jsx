@@ -94,7 +94,9 @@ const Contact = () => {
           className="mb-8 flex flex-wrap items-center justify-center gap-3 text-xs text-[#c7bed6]"
         >
           <a
-            href="mailto:yaseregspec@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=yaseregspec@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="skill-pill px-3.5 py-2"
           >
             <Mail size={13} className="text-[#88dcfb]" />

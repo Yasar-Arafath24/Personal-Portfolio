@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const floatingRings = [
@@ -61,19 +61,39 @@ const floatingRings = [
 const AmbientBackdrop = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 140,
+    damping: 28,
     restDelta: 0.001,
   });
 
-  const [cursor, setCursor] = useState({ x: -500, y: -500 });
+  const spotlightRef = useRef(null);
 
+  // Zero-re-render GPU-accelerated cursor spotlight for buttery-smooth scrolling
   useEffect(() => {
-    const handleMove = (e) => {
-      setCursor({ x: e.clientX, y: e.clientY });
+    let rafId = null;
+    let targetX = -500;
+    let targetY = -500;
+
+    const update = () => {
+      if (spotlightRef.current) {
+        spotlightRef.current.style.transform = `translate3d(${targetX - 230}px, ${targetY - 230}px, 0)`;
+      }
+      rafId = null;
     };
+
+    const handleMove = (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
     window.addEventListener("pointermove", handleMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handleMove);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -81,48 +101,48 @@ const AmbientBackdrop = () => {
       {/* Top scroll-progress aurora bar */}
       <motion.div
         style={{ scaleX }}
-        className="aurora-bg fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left"
+        className="aurora-bg fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left will-change-transform"
         aria-hidden="true"
       />
 
       {/* Fixed atmospheric grid, glows & floating neon rings */}
       <div
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden contain-strict"
+        style={{ transform: "translateZ(0)" }}
         aria-hidden="true"
       >
         {/* Subtle technical grid */}
         <div className="bg-grid-overlay absolute inset-0" />
 
-        {/* Ambient blurred pastel aura clouds matching reference mood */}
+        {/* Ambient blurred pastel aura clouds (GPU promoted, no heavy CSS filter repaint on scroll) */}
         <div
-          className="absolute -left-32 top-[-6rem] h-[34rem] w-[34rem] rounded-full opacity-20 blur-[130px]"
+          className="absolute -left-32 top-[-6rem] h-[34rem] w-[34rem] rounded-full opacity-25 will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, rgba(200,182,255,0.85) 0%, rgba(136,220,251,0.2) 60%, transparent 100%)",
+              "radial-gradient(circle, rgba(200,182,255,0.68) 0%, rgba(136,220,251,0.18) 45%, transparent 72%)",
           }}
         />
         <div
-          className="absolute -right-40 top-[24%] h-[38rem] w-[38rem] rounded-full opacity-18 blur-[140px]"
+          className="absolute -right-40 top-[22%] h-[40rem] w-[40rem] rounded-full opacity-22 will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, rgba(247,168,196,0.8) 0%, rgba(200,182,255,0.22) 60%, transparent 100%)",
+              "radial-gradient(circle, rgba(247,168,196,0.62) 0%, rgba(200,182,255,0.18) 45%, transparent 72%)",
           }}
         />
         <div
-          className="absolute left-[18%] top-[58%] h-[34rem] w-[34rem] rounded-full opacity-14 blur-[140px]"
+          className="absolute left-[18%] top-[56%] h-[36rem] w-[36rem] rounded-full opacity-18 will-change-transform"
           style={{
             background:
-              "radial-gradient(circle, rgba(136,220,251,0.75) 0%, rgba(200,182,255,0.18) 60%, transparent 100%)",
+              "radial-gradient(circle, rgba(136,220,251,0.58) 0%, rgba(200,182,255,0.15) 45%, transparent 72%)",
           }}
         />
 
-        {/* Cursor-following soft radial spotlight (desktop) */}
+        {/* Cursor-following soft radial spotlight (desktop, zero React re-renders) */}
         <div
-          className="hidden h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-100 transition-opacity duration-300 lg:block"
+          ref={spotlightRef}
+          className="fixed left-0 top-0 hidden h-[460px] w-[460px] rounded-full will-change-transform lg:block"
           style={{
-            position: "fixed",
-            left: cursor.x,
-            top: cursor.y,
+            transform: "translate3d(-999px, -999px, 0)",
             background:
               "radial-gradient(circle, rgba(200,182,255,0.065) 0%, rgba(247,168,196,0.025) 35%, transparent 70%)",
           }}
@@ -132,7 +152,7 @@ const AmbientBackdrop = () => {
         {floatingRings.map((ring, idx) => (
           <div
             key={idx}
-            className={`absolute hidden items-center justify-center rounded-full border-2 sm:flex ${ring.size} ${ring.border} ${ring.glow} ${ring.anim}`}
+            className={`absolute hidden items-center justify-center rounded-full border-2 will-change-transform sm:flex ${ring.size} ${ring.border} ${ring.glow} ${ring.anim}`}
             style={{
               top: ring.top,
               left: ring.left,

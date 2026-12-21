@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
@@ -26,10 +26,10 @@ const socialLinks = [
     external: true,
   },
   {
-    label: "Email",
-    href: "mailto:yaseregspec@gmail.com",
+    label: "Gmail",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=yaseregspec@gmail.com",
     icon: Mail,
-    external: false,
+    external: true,
   },
   {
     label: "Phone",
@@ -46,10 +46,17 @@ const Hero = () => {
     offset: ["start start", "end start"],
   });
 
-  const nameY = useTransform(scrollYProgress, [0, 1], [0, 75]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 35]);
-  const roleY = useTransform(scrollYProgress, [0, 1], [0, 115]);
-  const fadeOut = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+    restDelta: 0.001,
+  });
+
+  const nameY = useTransform(smoothProgress, [0, 1], [0, 72]);
+  const portraitY = useTransform(smoothProgress, [0, 1], [0, 32]);
+  const roleY = useTransform(smoothProgress, [0, 1], [0, 108]);
+  const fadeOut = useTransform(smoothProgress, [0, 0.85], [1, 0.15]);
 
   return (
     <section
@@ -242,7 +249,7 @@ const Hero = () => {
             <span className="text-white/25">·</span>
             <span className="text-[#d7f1ff]">AI &amp; SaaS</span>
             <span className="text-white/25">·</span>
-            <span className="text-[#ffd2e2]">PHP &amp; Laravel</span>
+            <span className="text-[#ffd2e2]">LLM &amp; LangGraph</span>
           </p>
 
           {/* Mobile Buttons */}

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const SectionTitle = ({ watermark, title, subtitle, align = "center" }) => {
   const ref = useRef(null);
@@ -8,7 +8,14 @@ const SectionTitle = ({ watermark, title, subtitle, align = "center" }) => {
     offset: ["start end", "end start"],
   });
 
-  const driftX = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+    restDelta: 0.001,
+  });
+
+  const driftX = useTransform(smoothScroll, [0, 1], [-24, 24]);
 
   return (
     <div

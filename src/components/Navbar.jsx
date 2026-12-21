@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import BrandMark from "./BrandMark";
 import { MagneticButton } from "./Effects";
 import resume from "../resume/Yasar_Arafath_Resume_2.docx?url";
 
@@ -61,21 +60,6 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
-          {/* Stylized Geometric Monogram */}
-          <a
-            href="#home"
-            className="group flex items-center gap-2.5 focus:outline-none"
-            aria-label="Yasar Arafath home"
-          >
-            <motion.span
-              whileHover={{ scale: 1.06, rotate: -2 }}
-              transition={{ type: "spring", stiffness: 360, damping: 18 }}
-              className="inline-flex items-center"
-            >
-              <BrandMark className="h-6 w-auto drop-shadow-[0_0_14px_rgba(200,182,255,0.3)] transition group-hover:drop-shadow-[0_0_20px_rgba(247,168,196,0.5)] sm:h-7" />
-            </motion.span>
-          </a>
-
           {/* Desktop Navigation */}
           <nav
             className="hidden items-center gap-1 lg:flex"
@@ -130,7 +114,7 @@ const Navbar = () => {
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="icon-tile h-10 w-10 lg:hidden"
+            className="icon-tile ml-auto h-10 w-10 lg:hidden"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
