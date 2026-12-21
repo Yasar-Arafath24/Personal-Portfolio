@@ -97,9 +97,9 @@ const Hero = () => {
         {/* Ambient Studio Aura Behind Cutout Portrait */}
         <motion.div
           aria-hidden="true"
-          animate={{ scale: [1, 1.07, 1], opacity: [0.35, 0.5, 0.35] }}
+          animate={{ scale: [1, 1.07, 1], opacity: [0.38, 0.54, 0.38] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-[18%] h-[22rem] w-[22rem] rounded-full blur-[110px] sm:h-[30rem] sm:w-[30rem]"
+          className="pointer-events-none absolute top-[16%] h-[26rem] w-[26rem] rounded-full blur-[120px] sm:h-[34rem] sm:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
           style={{
             background:
               "radial-gradient(circle, rgba(200,182,255,0.65) 0%, rgba(247,168,196,0.38) 45%, rgba(136,220,251,0.16) 75%, transparent 100%)",
@@ -136,7 +136,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 26, letterSpacing: "0.08em" }}
             animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }}
             transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display relative z-10 flex w-full select-none flex-wrap items-center justify-center gap-x-[clamp(1.2rem,14vw,15rem)] text-center text-[clamp(4.4rem,13.5vw,10.5rem)] uppercase leading-[0.88] text-[#f5f2f8] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+            className="font-display relative z-10 flex w-full select-none flex-wrap items-center justify-center gap-x-[clamp(1.2rem,16vw,17rem)] text-center text-[clamp(4.2rem,13.5vw,10.5rem)] uppercase leading-[0.88] text-[#f5f2f8] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
           >
             <span className="transition-transform duration-500 hover:scale-[1.03]">
               YASAR
@@ -146,32 +146,37 @@ const Hero = () => {
             </span>
           </motion.h1>
 
-          {/* Transparent PNG Cutout Portrait Overlapping Center */}
+          {/* Transparent PNG Cutout Portrait Overlapping Center (responsive, capped at native 842x1264 so zero resolution loss) */}
           <motion.div
             style={{ y: portraitY }}
             initial={{ opacity: 0, y: 45, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.95, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 -mt-[clamp(4rem,10vw,8.8rem)] flex w-full justify-center"
+            className="relative z-20 -mt-[clamp(6.5rem,13vw,13.5rem)] flex w-full justify-center"
           >
-            <div className="relative h-[clamp(22rem,54vh,36rem)] w-[clamp(16rem,36vw,27rem)]">
+            <div className="relative h-[clamp(30rem,84vh,78rem)] max-h-[1264px] w-auto max-w-[min(94vw,842px)] aspect-[842/1264]">
               {/* Subtle glowing orbit ring behind portrait shoulders */}
               <motion.span
                 aria-hidden="true"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-                className="pointer-events-none absolute left-1/2 top-[34%] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#c8b6ff]/20 sm:h-80 sm:w-80"
+                className="pointer-events-none absolute left-1/2 top-[38%] h-[17rem] w-[17rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#c8b6ff]/20 sm:h-[22rem] sm:w-[22rem] lg:h-[27rem] lg:w-[27rem]"
               />
               <img
                 src={portrait}
+                width={842}
+                height={1264}
+                decoding="async"
+                fetchPriority="high"
                 alt="Portrait of Yasar Arafath"
-                className="hero-portrait-mask relative z-10 h-full w-full select-none object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.75)] brightness-[0.98] contrast-[1.06] saturate-[0.94]"
+                className="hero-portrait-mask relative z-10 h-full w-full select-none object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.8)] brightness-[0.98] contrast-[1.05] saturate-[0.96]"
+                style={{ imageRendering: "auto" }}
                 draggable="false"
               />
               {/* Bottom shadow blend */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#07060a] via-[#07060a]/75 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#07060a] via-[#07060a]/70 to-transparent sm:h-36"
               />
             </div>
 
@@ -180,7 +185,7 @@ const Hero = () => {
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.5 }}
-              className="absolute left-[2%] top-[34%] z-30 hidden sm:left-[6%] md:block lg:left-[10%]"
+              className="absolute left-[1%] top-[40%] z-30 hidden md:block lg:left-[3%] xl:left-[6%]"
             >
               <MagneticButton
                 href="#projects"
@@ -198,7 +203,7 @@ const Hero = () => {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.5 }}
-              className="absolute right-[2%] top-[34%] z-30 hidden sm:right-[6%] md:block lg:right-[10%]"
+              className="absolute right-[1%] top-[40%] z-30 hidden md:block lg:right-[3%] xl:right-[6%]"
             >
               <MagneticButton
                 href="#contact"
@@ -215,11 +220,11 @@ const Hero = () => {
             {/* Decorative small glowing floating rings framing portrait */}
             <span
               aria-hidden="true"
-              className="animate-float-slow pointer-events-none absolute left-[18%] top-[56%] z-30 hidden h-5 w-5 rounded-full border-2 border-[#f7a8c4]/75 shadow-[0_0_16px_rgba(247,168,196,0.65)] sm:block"
+              className="animate-float-slow pointer-events-none absolute left-[12%] top-[58%] z-30 hidden h-5 w-5 rounded-full border-2 border-[#f7a8c4]/75 shadow-[0_0_16px_rgba(247,168,196,0.65)] sm:block"
             />
             <span
               aria-hidden="true"
-              className="animate-float-reverse pointer-events-none absolute right-[18%] top-[48%] z-30 hidden h-7 w-7 rounded-full border-2 border-[#c8b6ff]/70 shadow-[0_0_20px_rgba(200,182,255,0.6)] sm:block"
+              className="animate-float-reverse pointer-events-none absolute right-[12%] top-[50%] z-30 hidden h-7 w-7 rounded-full border-2 border-[#c8b6ff]/70 shadow-[0_0_20px_rgba(200,182,255,0.6)] sm:block"
             />
           </motion.div>
         </div>
