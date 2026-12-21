@@ -122,7 +122,7 @@ const Hero = () => {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="font-display outline-watermark-strong pointer-events-none absolute top-[4%] z-0 select-none text-center text-[clamp(3.2rem,12.5vw,9.4rem)] uppercase leading-[0.88] tracking-[0.03em] sm:top-[2%]"
         >
-          <span className="block sm:whitespace-nowrap">FULL STACK DEV</span>
+          <span className="block sm:whitespace-nowrap">SOFTWARE DEV</span>
         </motion.div>
 
         {/* Intro Eyebrow */}
@@ -179,11 +179,6 @@ const Hero = () => {
                 className="hero-portrait-mask relative z-10 h-full w-full select-none object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.8)] brightness-[0.98] contrast-[1.05] saturate-[0.96]"
                 style={{ imageRendering: "auto" }}
                 draggable="false"
-              />
-              {/* Bottom shadow blend */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#07060a] via-[#07060a]/70 to-transparent sm:h-36"
               />
             </div>
 
@@ -245,7 +240,7 @@ const Hero = () => {
         >
           <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d0b14]/75 px-4 py-1.5 text-xs font-medium tracking-wider text-[#cfc6dd] backdrop-blur-md sm:text-[13px]">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-            <span>Full Stack Developer</span>
+            <span>Software Developer</span>
             <span className="text-white/25">·</span>
             <span className="text-[#d7f1ff]">AI &amp; SaaS</span>
             <span className="text-white/25">·</span>
@@ -267,7 +262,7 @@ const Hero = () => {
           {/* Subtle Resume Action */}
           <a
             href={resume}
-            download="Yasar_Arafath_Resume2.docx"
+            download="Yasar_Arafath_Resume.docx"
             className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-[#a79db8] transition hover:text-white"
           >
             <Download

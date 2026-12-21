@@ -98,7 +98,7 @@ const Navbar = () => {
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href={resume}
-              download="Yasar_Arafath_Resume2.docx"
+              download="Yasar_Arafath_Resume.docx"
               className="rounded-lg border border-white/12 px-3.5 py-2 text-[13px] font-medium text-[#d4cde0] transition hover:border-[#c8b6ff]/45 hover:bg-white/[0.04] hover:text-white"
             >
               CV
@@ -177,7 +177,7 @@ const Navbar = () => {
                 <div className="mt-3 flex gap-3 px-1">
                   <a
                     href={resume}
-                    download="Yasar_Arafath_Resume2.docx"
+                    download="Yasar_Arafath_Resume.docx"
                     className="btn-outline-glass flex-1 py-2.5 text-sm"
                   >
                     Download CV

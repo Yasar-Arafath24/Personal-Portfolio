@@ -56,7 +56,7 @@ const About = () => {
           <p className="text-base leading-8 text-[#c9c0d8] sm:text-[17px]">
             I&apos;m <span className="font-semibold text-white">Yasar Arafath</span>,
             a Computer Science Engineering &amp; Business Systems undergraduate and
-            full-stack developer focused on{" "}
+            software developer focused on{" "}
             <span className="text-[#d7f1ff]">SaaS products</span>,{" "}
             <span className="text-[#e1d6ff]">automated data pipelines</span>, and{" "}
             <span className="text-[#ffd2e2]">AI-driven analytics</span>. I build
