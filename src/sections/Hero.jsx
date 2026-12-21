@@ -1,100 +1,308 @@
-import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
-import profile from "../assets/images/yasar.jpeg";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import portrait from "../assets/images/yasar-cutout.png";
 import resume from "../resume/Yasar_Arafath_Resume_2.docx?url";
+import { MagneticButton } from "../components/Effects";
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Yasar-Arafath24",
+    icon: FaGithub,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yasar-arafath-365490333/",
+    icon: FaLinkedinIn,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: "mailto:yaseregspec@gmail.com",
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: "Phone",
+    href: "tel:+916385748590",
+    icon: Phone,
+    external: false,
+  },
+];
 
 const Hero = () => {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const nameY = useTransform(scrollYProgress, [0, 1], [0, 75]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 35]);
+  const roleY = useTransform(scrollYProgress, [0, 1], [0, 115]);
+  const fadeOut = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+
   return (
     <section
       id="home"
-      className="flex min-h-screen items-center px-6 pb-16 pt-28 sm:pt-32"
+      ref={heroRef}
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-5 pb-12 pt-24 sm:px-8 sm:pt-28"
     >
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-4 py-2 text-sm font-semibold text-cyan-800 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Full Stack Developer
-            </div>
+      {/* Left Vertical Social Rail (matching reference UI) */}
+      <motion.aside
+        initial={{ opacity: 0, x: -24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.7, delay: 0.55 }}
+        aria-label="Social profiles"
+        className="fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-4 md:flex lg:left-7"
+      >
+        <div className="h-12 w-px bg-gradient-to-b from-transparent via-white/25 to-white/10" />
+        {socialLinks.map((item) => {
+          const Icon = item.icon;
+          return (
+            <motion.a
+              key={item.label}
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              aria-label={item.label}
+              whileHover={{ scale: 1.2, x: 3 }}
+              whileTap={{ scale: 0.92 }}
+              className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0d0b14]/70 text-[#b8afc6] backdrop-blur-md transition-colors hover:border-[#f7a8c4]/60 hover:text-white hover:shadow-[0_0_18px_rgba(247,168,196,0.45)]"
+            >
+              <Icon size={15} />
+              <span className="pointer-events-none absolute left-12 whitespace-nowrap rounded-md border border-white/15 bg-[#120f1c]/95 px-2.5 py-1 text-[11px] font-medium tracking-wider text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 -translate-x-1">
+                {item.label}
+              </span>
+            </motion.a>
+          );
+        })}
+        <div className="h-12 w-px bg-gradient-to-t from-transparent via-white/25 to-white/10" />
+      </motion.aside>
 
-            <h1 className="text-5xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl md:text-7xl">
-              Hi, I&apos;m
-              <span className="gradient-text mt-2 block">Yasar Arafath</span>
-            </h1>
+      {/* Main Centered Composition */}
+      <motion.div
+        style={{ opacity: fadeOut }}
+        className="relative mx-auto flex w-full max-w-6xl flex-col items-center justify-center"
+      >
+        {/* Ambient Studio Aura Behind Cutout Portrait */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ scale: [1, 1.07, 1], opacity: [0.35, 0.5, 0.35] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute top-[18%] h-[22rem] w-[22rem] rounded-full blur-[110px] sm:h-[30rem] sm:w-[30rem]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(200,182,255,0.65) 0%, rgba(247,168,196,0.38) 45%, rgba(136,220,251,0.16) 75%, transparent 100%)",
+          }}
+        />
 
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-              Computer Science &amp; Business Systems undergraduate passionate
-              about Full Stack Development, Artificial Intelligence, Machine
-              Learning, and building thoughtful software that solves real-world
-              challenges.
-            </p>
+        {/* Giant Hollow Outlined Role Behind Everything */}
+        <motion.div
+          style={{ y: roleY }}
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display outline-watermark-strong pointer-events-none absolute top-[4%] z-0 select-none text-center text-[clamp(3.2rem,12.5vw,9.4rem)] uppercase leading-[0.88] tracking-[0.03em] sm:top-[2%]"
+        >
+          <span className="block sm:whitespace-nowrap">FULL STACK DEV</span>
+        </motion.div>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#projects" className="primary-button">
-                View Projects
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                  href={resume}
-                  download="Yasar_Arafath_Resume2.docx"
-                className="secondary-button"
-              >
-                Download CV
-              </a>
-            </div>
+        {/* Intro Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: -14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.12 }}
+          className="font-heading relative z-20 mb-2 mt-6 text-xs font-medium uppercase tracking-[0.42em] sm:mt-8 sm:text-sm md:text-[15px]"
+        >
+          <span className="aurora-text">Hi, my name is</span>
+        </motion.p>
 
-            <div className="mt-8 flex gap-3" aria-label="Social links">
-              <a
-                href="https://github.com/Yasar-Arafath24"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="icon-button"
-                aria-label="GitHub profile"
-              >
-                <FaGithub size={20} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/yasar-arafath-365490333/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="icon-button"
-                aria-label="LinkedIn profile"
-              >
-                <FaLinkedin size={20} />
-              </a>
-              <a
-                href="mailto:yaseregspec@gmail.com"
-                className="icon-button"
-                aria-label="Email Yasar"
-              >
-                <FaEnvelope size={19} />
-              </a>
-            </div>
+        {/* Giant Bold Name + Overlapping Transparent Cutout Portrait */}
+        <div className="relative flex w-full flex-col items-center justify-center">
+          {/* Split Display Name Behind/Beside Cutout */}
+          <motion.h1
+            style={{ y: nameY }}
+            initial={{ opacity: 0, y: 26, letterSpacing: "0.08em" }}
+            animate={{ opacity: 1, y: 0, letterSpacing: "0.02em" }}
+            transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display relative z-10 flex w-full select-none flex-wrap items-center justify-center gap-x-[clamp(1.2rem,14vw,15rem)] text-center text-[clamp(4.4rem,13.5vw,10.5rem)] uppercase leading-[0.88] text-[#f5f2f8] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+          >
+            <span className="transition-transform duration-500 hover:scale-[1.03]">
+              YASAR
+            </span>
+            <span className="transition-transform duration-500 hover:scale-[1.03]">
+              ARAFATH
+            </span>
+          </motion.h1>
 
-            <div className="mt-11 flex flex-wrap gap-x-10 gap-y-5 border-t border-slate-200/80 pt-7">
-              {[
-                ["3", "Featured Projects"],
-                ["15+", "Technologies"],
-                ["5+", "Certifications"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <p className="gradient-text text-2xl font-bold">{value}</p>
-                  <p className="mt-1 text-sm text-slate-500">{label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex justify-center py-5">
-            <div className="profile-frame h-72 w-72 sm:h-80 sm:w-80 md:h-[22rem] md:w-[22rem]">
+          {/* Transparent PNG Cutout Portrait Overlapping Center */}
+          <motion.div
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, y: 45, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.95, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 -mt-[clamp(4rem,10vw,8.8rem)] flex w-full justify-center"
+          >
+            <div className="relative h-[clamp(22rem,54vh,36rem)] w-[clamp(16rem,36vw,27rem)]">
+              {/* Subtle glowing orbit ring behind portrait shoulders */}
+              <motion.span
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute left-1/2 top-[34%] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#c8b6ff]/20 sm:h-80 sm:w-80"
+              />
               <img
-                src={profile}
+                src={portrait}
                 alt="Portrait of Yasar Arafath"
-                className="profile-photo"
+                className="hero-portrait-mask relative z-10 h-full w-full select-none object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.75)] brightness-[0.98] contrast-[1.06] saturate-[0.94]"
+                draggable="false"
+              />
+              {/* Bottom shadow blend */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-[#07060a] via-[#07060a]/75 to-transparent"
               />
             </div>
-          </div>
+
+            {/* Flanking Buttons Matching Reference Layout */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.65, delay: 0.5 }}
+              className="absolute left-[2%] top-[34%] z-30 hidden sm:left-[6%] md:block lg:left-[10%]"
+            >
+              <MagneticButton
+                href="#projects"
+                className="btn-outline-glass group px-5 py-2.5 text-sm"
+              >
+                <ChevronLeft
+                  size={15}
+                  className="text-[#88dcfb] transition-transform duration-300 group-hover:-translate-x-1"
+                />
+                <span>View Portfolio</span>
+              </MagneticButton>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.65, delay: 0.5 }}
+              className="absolute right-[2%] top-[34%] z-30 hidden sm:right-[6%] md:block lg:right-[10%]"
+            >
+              <MagneticButton
+                href="#contact"
+                className="btn-outline-glass group px-5 py-2.5 text-sm"
+              >
+                <span>Get in Touch</span>
+                <ChevronRight
+                  size={15}
+                  className="text-[#f7a8c4] transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </MagneticButton>
+            </motion.div>
+
+            {/* Decorative small glowing floating rings framing portrait */}
+            <span
+              aria-hidden="true"
+              className="animate-float-slow pointer-events-none absolute left-[18%] top-[56%] z-30 hidden h-5 w-5 rounded-full border-2 border-[#f7a8c4]/75 shadow-[0_0_16px_rgba(247,168,196,0.65)] sm:block"
+            />
+            <span
+              aria-hidden="true"
+              className="animate-float-reverse pointer-events-none absolute right-[18%] top-[48%] z-30 hidden h-7 w-7 rounded-full border-2 border-[#c8b6ff]/70 shadow-[0_0_20px_rgba(200,182,255,0.6)] sm:block"
+            />
+          </motion.div>
         </div>
-      </div>
+
+        {/* Crisp Role Tagline & Mobile/Utility CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.55 }}
+          className="relative z-30 -mt-6 flex flex-col items-center gap-5 text-center"
+        >
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d0b14]/75 px-4 py-1.5 text-xs font-medium tracking-wider text-[#cfc6dd] backdrop-blur-md sm:text-[13px]">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+            <span>Full Stack Developer</span>
+            <span className="text-white/25">·</span>
+            <span className="text-[#d7f1ff]">AI &amp; SaaS</span>
+            <span className="text-white/25">·</span>
+            <span className="text-[#ffd2e2]">PHP &amp; Laravel</span>
+          </p>
+
+          {/* Mobile Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 md:hidden">
+            <a href="#projects" className="btn-outline-glass px-4 py-2.5 text-sm">
+              <ChevronLeft size={14} className="text-[#88dcfb]" />
+              View Portfolio
+            </a>
+            <a href="#contact" className="btn-aurora px-4 py-2.5 text-sm">
+              Get in Touch
+              <ChevronRight size={14} />
+            </a>
+          </div>
+
+          {/* Subtle Resume Action */}
+          <a
+            href={resume}
+            download="Yasar_Arafath_Resume2.docx"
+            className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-[#a79db8] transition hover:text-white"
+          >
+            <Download
+              size={14}
+              className="text-[#c8b6ff] transition-transform duration-300 group-hover:translate-y-0.5"
+            />
+            <span>Download Resume</span>
+          </a>
+
+          {/* Mobile Social Links */}
+          <div className="flex items-center gap-3 md:hidden">
+            {socialLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.label}
+                  className="icon-tile h-9 w-9"
+                >
+                  <Icon size={15} />
+                </a>
+              );
+            })}
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Animated Scroll Down Indicator */}
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About section"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.7 }}
+        className="absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] uppercase tracking-[0.3em] text-[#9b90ad] transition hover:text-white sm:flex"
+      >
+        <div className="flex h-7 w-4 items-start justify-center rounded-full border border-white/25 p-1">
+          <motion.span
+            animate={{ y: [0, 9, 0], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="h-1.5 w-1 rounded-full bg-gradient-to-b from-[#88dcfb] to-[#f7a8c4]"
+          />
+        </div>
+      </motion.a>
     </section>
   );
 };

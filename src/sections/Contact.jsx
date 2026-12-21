@@ -1,6 +1,15 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import SectionTitle from "../components/SectionTitle";
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -10,18 +19,20 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // { type: 'success' | 'error', text: string }
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
+    setForm((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
+    if (status) setStatus(null);
   };
 
   const sendMessage = async (e) => {
     e.preventDefault();
-
     setLoading(true);
+    setStatus(null);
 
     try {
       await emailjs.send(
@@ -35,7 +46,10 @@ const Contact = () => {
         "V8yMfFWkEqnT9yOUR"
       );
 
-      alert("Message Sent Successfully 🚀");
+      setStatus({
+        type: "success",
+        text: "Message sent successfully! I'll get back to you soon.",
+      });
 
       setForm({
         name: "",
@@ -43,96 +57,144 @@ const Contact = () => {
         message: "",
       });
     } catch (error) {
-      alert("Failed To Send Message");
-      console.log(error);
+      console.error(error);
+      setStatus({
+        type: "error",
+        text: "Failed to send message. Please try again or email me directly.",
+      });
     }
 
     setLoading(false);
   };
 
   return (
-    <section id="contact" className="px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-14 text-center">
-          <p className="eyebrow">
-            Contact
-          </p>
+    <section
+      id="contact"
+      className="relative z-10 px-5 pb-16 pt-24 sm:px-8 sm:pt-32"
+    >
+      <div className="relative mx-auto max-w-2xl">
+        {/* Soft ambient radial bloom behind form */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[24rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-18 blur-[125px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(247,168,196,0.65) 0%, rgba(200,182,255,0.38) 45%, rgba(136,220,251,0.18) 80%, transparent 100%)",
+          }}
+        />
 
-          <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-            Get In Touch
-          </h2>
-        </div>
+        <SectionTitle watermark="CONTACT ME" title="SEND ME EMAIL" />
 
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        {/* Quick Contact Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="mb-8 flex flex-wrap items-center justify-center gap-3 text-xs text-[#c7bed6]"
+        >
           <a
             href="mailto:yaseregspec@gmail.com"
-            className="surface-card flex items-center gap-3 p-4 text-sm text-slate-600"
+            className="skill-pill px-3.5 py-2"
           >
-            <FaEnvelope className="shrink-0 text-cyan-700" aria-hidden="true" />
-            <span className="break-all">yaseregspec@gmail.com</span>
+            <Mail size={13} className="text-[#88dcfb]" />
+            <span>yaseregspec@gmail.com</span>
           </a>
-          <a
-            href="tel:+916385748590"
-            className="surface-card flex items-center gap-3 p-4 text-sm text-slate-600"
-          >
-            <FaPhone className="shrink-0 text-cyan-700" aria-hidden="true" />
+          <a href="tel:+916385748590" className="skill-pill px-3.5 py-2">
+            <Phone size={13} className="text-[#c8b6ff]" />
             <span>+91 6385748590</span>
           </a>
-          <div className="surface-card flex items-center gap-3 p-4 text-sm text-slate-600">
-            <FaMapMarkerAlt
-              className="shrink-0 text-cyan-700"
-              aria-hidden="true"
-            />
-            <span>Nagappattinam, Tamil Nadu</span>
-          </div>
-        </div>
+          <span className="skill-pill px-3.5 py-2">
+            <MapPin size={13} className="text-[#f7a8c4]" />
+            <span>Nagapattinam, Tamil Nadu</span>
+          </span>
+        </motion.div>
 
-        <form
+        {/* Minimalist Dark Glass Form Matching Reference */}
+        <motion.form
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           onSubmit={sendMessage}
-          className="surface-card p-6 sm:p-9"
+          className="space-y-4"
         >
-          <input
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            value={form.name}
-            onChange={handleChange}
-            required
-            aria-label="Your name"
-            className="mb-5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            aria-label="Your email"
-            className="mb-5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
-          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              value={form.name}
+              onChange={handleChange}
+              required
+              aria-label="Your name"
+              className="aurora-input px-4 py-3.5 text-sm"
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              value={form.email}
+              onChange={handleChange}
+              required
+              aria-label="Your email"
+              className="aurora-input px-4 py-3.5 text-sm"
+            />
+          </div>
 
           <textarea
-            rows="6"
+            rows="5"
             name="message"
-            placeholder="Your Message"
+            placeholder="Message"
             value={form.message}
             onChange={handleChange}
             required
             aria-label="Your message"
-            className="mb-5 w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+            className="aurora-input resize-y px-4 py-3.5 text-sm"
           />
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="primary-button disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading ? "Sending..." : "Send Message"}
-          </button>
+          <AnimatePresence>
+            {status && (
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                className={`flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm ${
+                  status.type === "success"
+                    ? "border-emerald-400/35 bg-emerald-500/10 text-emerald-200"
+                    : "border-rose-400/35 bg-rose-500/10 text-rose-200"
+                }`}
+              >
+                {status.type === "success" ? (
+                  <CheckCircle2 size={17} className="shrink-0" />
+                ) : (
+                  <AlertCircle size={17} className="shrink-0" />
+                )}
+                <span>{status.text}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        </form>
+          <div className="flex justify-center pt-2">
+            <motion.button
+              type="submit"
+              disabled={loading}
+              whileHover={{ scale: loading ? 1 : 1.03 }}
+              whileTap={{ scale: loading ? 1 : 0.97 }}
+              className="btn-outline-glass group cursor-pointer px-8 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span>{loading ? "Sending..." : "Send Message"}</span>
+              <Send
+                size={15}
+                className={`text-[#f7a8c4] transition-transform duration-300 ${
+                  loading
+                    ? "animate-pulse"
+                    : "group-hover:-translate-y-0.5 group-hover:translate-x-1"
+                }`}
+              />
+            </motion.button>
+          </div>
+        </motion.form>
       </div>
     </section>
   );

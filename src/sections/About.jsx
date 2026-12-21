@@ -1,60 +1,101 @@
+import { motion } from "framer-motion";
+import SectionTitle from "../components/SectionTitle";
+import { AnimatedCounter } from "../components/Effects";
+
+const stats = [
+  {
+    value: 2,
+    suffix: "",
+    label: "Internships Completed",
+    detail: "Global remote & SaaS product teams",
+  },
+  {
+    value: 8.4,
+    suffix: "",
+    label: "Current CGPA",
+    detail: "B.Tech CSE & Business Systems",
+  },
+  {
+    value: 15,
+    suffix: "+",
+    label: "UI Components Built",
+    detail: "Reusable modular Vue & React kits",
+  },
+  {
+    value: 5,
+    suffix: "+",
+    label: "Certifications",
+    detail: "Cloud, Web, Networking & Python",
+  },
+];
+
 const About = () => {
   return (
-    <section id="about" className="px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-14">
-          <p className="eyebrow">About Me</p>
-          <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
-            Executive Summary
-          </h2>
-        </div>
+    <section id="about" className="relative z-10 px-5 py-24 sm:px-8 sm:py-32">
+      <div className="relative mx-auto max-w-5xl">
+        {/* Soft ambient radial aura behind centered bio (reference match) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[22rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(200,182,255,0.75) 0%, rgba(247,168,196,0.45) 45%, rgba(136,220,251,0.2) 75%, transparent 100%)",
+          }}
+        />
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="surface-card p-8 sm:p-10">
-            <h3 className="mb-6 text-2xl font-semibold text-slate-900">
-              Who I Am
-            </h3>
-            <p className="leading-8 text-slate-600">
-              I am a Computer Science Engineering &amp; Business Systems
-              undergraduate and full-stack developer focused on SaaS products,
-              automated data pipelines, and AI-driven analytics. I build
-              backend services with FastAPI and Firebase-powered features,
-              paired with modular React and Vue frontends.
-            </p>
+        <SectionTitle watermark="ABOUT ME" title="WHO AM I?" />
 
-            <p className="mt-6 leading-8 text-slate-600">
-              I enjoy connecting engineering with business needs—turning
-              forecasting and productivity insights into practical tools,
-              reliable APIs, and clear, usable interfaces.
-            </p>
-          </div>
+        {/* Centered Editorial Bio matching reference UI */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <p className="text-base leading-8 text-[#c9c0d8] sm:text-[17px]">
+            I&apos;m <span className="font-semibold text-white">Yasar Arafath</span>,
+            a Computer Science Engineering &amp; Business Systems undergraduate and
+            full-stack developer focused on{" "}
+            <span className="text-[#d7f1ff]">SaaS products</span>,{" "}
+            <span className="text-[#e1d6ff]">automated data pipelines</span>, and{" "}
+            <span className="text-[#ffd2e2]">AI-driven analytics</span>. I build
+            scalable backend services with FastAPI, PHP, Laravel, and Firebase,
+            paired with sleek, modular React and Vue interfaces.
+          </p>
+          <p className="mt-5 text-sm leading-7 text-[#a69cb8] sm:text-[15px]">
+            I love bridging engineering with business impact—translating ideas into
+            reliable APIs, well-tested applications, SEO-optimized products, and
+            intuitive user experiences.
+          </p>
+        </motion.div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="surface-card p-7">
-              <h3 className="gradient-text text-4xl font-bold">3</h3>
-              <p className="mt-3 text-slate-600">
-                Featured Projects
-              </p>
-            </div>
-            <div className="surface-card p-7">
-              <h3 className="gradient-text text-4xl font-bold">8.4</h3>
-              <p className="mt-3 text-slate-600">
-                Current CGPA
-              </p>
-            </div>
-            <div className="surface-card p-7">
-              <h3 className="gradient-text text-4xl font-bold">15+</h3>
-              <p className="mt-3 text-slate-600">
-                Reusable UI Components Built
-              </p>
-            </div>
-            <div className="surface-card p-7">
-              <h3 className="gradient-text text-4xl font-bold">4</h3>
-              <p className="mt-3 text-slate-600">
-                Teammates in Remote Agile Team
-              </p>
-            </div>
-          </div>
+        {/* Clean 4-Column Stat Strip (direct reference match) */}
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/[0.08] pt-12 md:grid-cols-4">
+          {stats.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{
+                duration: 0.6,
+                delay: idx * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group flex flex-col items-center text-center"
+            >
+              <span className="font-heading aurora-text text-4xl font-bold tracking-tight transition-transform duration-300 group-hover:scale-105 sm:text-[2.75rem]">
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              </span>
+              <span className="mt-2 text-sm font-semibold text-white">
+                {stat.label}
+              </span>
+              <span className="mt-1 max-w-[11rem] text-xs leading-5 text-[#988ead]">
+                {stat.detail}
+              </span>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
